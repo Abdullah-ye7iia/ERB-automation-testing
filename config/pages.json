@@ -1,0 +1,112 @@
+[
+  {
+    "name": "طلبات أشعة العيادات الخارجية",
+    "url": "https://cont-all.mostanad.ly/Outpatient/RadiologyServiceRequests",
+    "type": "form",
+    "cards": [],
+    "filters": ["كود المستند", "المريض", "من تاريخ", "إلى تاريخ", "نوع الفاتورة"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": true,
+    "buttons": ["طلب أشعة جديد"]
+  },
+  {
+    "name": "لوحة تحكم المرتبات",
+    "url": "/Payroll/Dashboard",
+    "type": "dashboard",
+    "cards": ["الموظفون", "المرتب الأساسي", "الإضافات", "الخصومات", "الصافي المتوقع", "تنتظر المراجعة", "حالة الشهر"],
+    "filters": ["التاريخ", "الإدارة", "مجموعة العمل", "الوظيفة", "الموظف"],
+    "hasTable": true,
+    "hasExport": false,
+    "hasSearch": true,
+    "buttons": ["بحث", "مسح"]
+  },
+  {
+    "name": "فاتورة مبيعات",
+    "url": "/Sales/CustomerInvoices",
+    "type": "form",
+    "cards": [],
+    "filters": ["كود المستند", "تاريخ المستند", "تاريخ الاستحقاق", "نوع الحساب", "الزبون"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": true,
+    "buttons": ["فاتورة زبون جديدة"]
+  },
+  {
+    "name": "مرتجع من زبون",
+    "url": "/Sales/CustomerReturns",
+    "type": "form",
+    "cards": [],
+    "filters": ["الزبون", "المخزن", "من تاريخ", "إلى تاريخ", "رقم المستند"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": true,
+    "buttons": ["إضافة مستند إرجاع"]
+  },
+  {
+    "name": "حجز بضاعة لحساب زبون",
+    "url": "/Sales/CustomerItemReservations",
+    "type": "form",
+    "cards": [],
+    "filters": ["حالة الحجز", "الزبون", "المخزن", "تاريخ المستند", "كود المستند"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": false,
+    "buttons": ["حجز بضاعة جديد"]
+  },
+  {
+    "name": "كارت الصنف",
+    "url": "/Inventory/ItemCard",
+    "type": "report",
+    "cards": [],
+    "filters": ["المخزن", "التصنيف", "الصنف"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": true,
+    "buttons": ["عرض", "مسح", "طباعة", "تصدير Excel"]
+  },
+  {
+    "name": "كشف الحساب",
+    "url": "/GeneralLedger/AccountStatement",
+    "type": "report",
+    "cards": ["رصيد أول المدة", "إجمالي الحركات المدينة", "إجمالي الحركات الدائنة", "رصيد آخر المدة"],
+    "filters": ["الحساب العالي", "مركز التكلفة", "العملة", "حالة القيود"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": false,
+    "buttons": ["عرض الكشف", "مسح", "تصدير Excel", "طباعة تقرير"]
+  },
+  {
+    "name": "ميزان المراجعة",
+    "url": "/GeneralLedger/TrialBalance",
+    "type": "report",
+    "cards": [],
+    "filters": ["مستوى الحساب", "حالة القيود"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": false,
+    "buttons": ["عرض الميزان", "مسح", "تصدير Excel", "طباعة تقرير"]
+  },
+  {
+    "name": "الحسابات بالمجاميع والارصدة",
+    "url": "/GeneralLedger/AccountBalancesByParent",
+    "type": "report",
+    "cards": [],
+    "filters": ["حالة القيود"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": true,
+    "buttons": ["عرض الكشف", "مسح", "تصدير Excel", "طباعة تقرير"]
+  },
+  {
+    "name": "استعلامات القيود اليومية",
+    "url": "/GeneralLedger/JournalEntryQuery",
+    "type": "report",
+    "cards": [],
+    "filters": ["التاريخ من", "التاريخ إلى", "مركز التكلفة", "الحساب"],
+    "hasTable": true,
+    "hasExport": true,
+    "hasSearch": false,
+    "buttons": ["عرض الكشف", "مسح", "تصدير Excel", "طباعة تقرير"]
+  }
+]
