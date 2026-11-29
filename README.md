@@ -1,141 +1,141 @@
 # Generic Playwright Framework
 
-فريم ورك Playwright مرن وقابل لإعادة الاستخدام يعتمد على JSON config. يمكن استخدامه لأي موديول في النظام بمجرد تغيير ملف config.
+A reusable, data-driven Playwright testing framework based on JSON config. Can be used for any module in the system by simply changing the config file.
 
-## 📁 هيكل المشروع
+## 📁 Project Structure
 
 ```
 TestCases/
 ├── config/
-│   └── pages.json          # ملف التكوين الرئيسي - هنا تغير الصفحات
+│   └── pages.json          # Main configuration file - change pages here
 ├── pages/
-│   ├── base.page.ts        # الصفحة الأساسية مع Bug Detection
-│   ├── sync.page.ts        # صفحة المزامنة (مثل البصمة)
-│   ├── report.page.ts      # صفحة التقارير (مثل استعلام المرتبات)
-│   ├── master.page.ts      # صفحة Master Data (للاستخدام المستقبلي)
-│   ├── list.page.ts        # صفحة القوائم (للاستخدام المستقبلي)
-│   └── pageFactory.ts      # Factory Pattern لإنشاء الصفحات
+│   ├── base.page.ts        # Base page with Bug Detection
+│   ├── sync.page.ts        # Sync page (e.g., fingerprint)
+│   ├── report.page.ts      # Report page (e.g., salary inquiry)
+│   ├── master.page.ts      # Master Data page (for future use)
+│   ├── list.page.ts        # List page (for future use)
+│   └── pageFactory.ts      # Factory Pattern for page creation
 ├── tests/
-│   ├── auth.setup.ts       # إعداد Authentication
-│   └── allPages.spec.ts    # الاختبارات الديناميكية
-└── playwright.config.ts     # إعدادات Playwright
+│   ├── auth.setup.ts       # Authentication setup
+│   └── allPages.spec.ts    # Dynamic tests
+└── playwright.config.ts     # Playwright configuration
 ```
 
-## 🚀 طريقة الاستخدام
+## 🚀 Usage
 
-### 1. تشغيل Authentication (مرة واحدة فقط)
+### 1. Run Authentication (once only)
 
 ```bash
 npx playwright test --project=setup
 ```
 
-### 2. تشغيل جميع الاختبارات
+### 2. Run All Tests
 
 ```bash
 npx playwright test
 ```
 
-### 3. تشغيل في UI Mode
+### 3. Run in UI Mode
 
 ```bash
 npx playwright test --project=chromium --ui
 ```
 
-### 4. عرض HTML Report
+### 4. View HTML Report
 
 ```bash
 npx playwright show-report
 ```
 
-## 📝 إضافة صفحات جديدة
+## 📝 Adding New Pages
 
-لتغيير الموديول، عدل ملف `config/pages.json` فقط:
+To change modules, simply edit the `config/pages.json` file:
 
-### مثال: موديول المبيعات
+### Example: Sales Module
 
 ```json
 [
   {
-    "name": "تصنيفات الزبائن",
+    "name": "Customer Categories",
     "url": "/Sales/CustomerCategories",
     "type": "master",
-    "buttons": ["إضافة تصنيف", "تعديل", "حذف"],
+    "buttons": ["Add Category", "Edit", "Delete"],
     "cards": [],
     "hasSearch": true
   },
   {
-    "name": "إرجاع مبيعات بدون فاتورة",
+    "name": "Sales Returns Without Invoice",
     "url": "/Sales/SalesWithoutInvoice",
     "type": "list",
-    "cards": ["إجمالي المرتجعات", "قيمة الإرجاع"],
+    "cards": ["Total Returns", "Return Value"],
     "hasTable": true,
     "hasExport": true
   }
 ]
 ```
 
-### أنواع الصفحات المدعومة
+### Supported Page Types
 
-- **sync**: صفحات المزامنة (مثل البصمة)
-- **report**: صفحات التقارير (مثل استعلام المرتبات)
-- **master**: صفحات Master Data (للاستخدام المستقبلي)
-- **list**: صفحات القوائم (للاستخدام المستقبلي)
+- **sync**: Sync pages (e.g., fingerprint)
+- **report**: Report pages (e.g., salary inquiry)
+- **master**: Master Data pages (for future use)
+- **list**: List pages (for future use)
 
-## 🔍 الميزات
+## 🔍 Features
 
-### 1. Bug Detection تلقائي
-- ✅ تتبع أخطاء API (status >= 400)
-- ✅ تتبع أخطاء JavaScript Console
-- ✅ تتبع رسائل الخطأ في Toasts
-- ✅ تسجيل تفصيلي للـ BUG مع URL والوقت
+### 1. Automatic Bug Detection
+- ✅ Track API errors (status >= 400)
+- ✅ Track JavaScript Console errors
+- ✅ Track error messages in Toasts
+- ✅ Detailed bug logging with URL and timestamp
 
-### 2. التحقق من الحسابات
-- ✅ التحقق من صحة العمليات الحسابية في التقارير
-- ✅ التحقق من أن الكروت لا تحتوي على 0 عندما الجدول فارغ
-- ✅ التحقق من عدم وجود NaN في الأرقام
+### 2. Calculation Validation
+- ✅ Validate calculation accuracy in reports
+- ✅ Verify cards don't contain 0 when table is empty
+- ✅ Check for NaN in numbers
 
-### 3. Authentication موحد
-- ✅ يتم حفظ حالة الدخول في `playwright/.auth/user.json`
-- ✅ جميع الاختبارات تبدأ وهي مسجلة الدخول
-- ✅ لا حاجة لتكرار كود login في كل test
+### 3. Unified Authentication
+- ✅ Login state saved to `playwright/.auth/user.json`
+- ✅ All tests start already logged in
+- ✅ No need to repeat login code in every test
 
 ### 4. HTML Reporter
-- ✅ تقرير HTML تفاعلي
-- ✅ سجلات شاملة لكل test
-- ✅ لقطات شاشة للفشل
+- ✅ Interactive HTML report
+- ✅ Comprehensive logs for each test
+- **Screenshot capture on failure**
 
-## 🎯 الاختبارات الديناميكية
+## 🎯 Dynamic Tests
 
-لكل صفحة في config، يتم تشغيل الاختبارات التالية تلقائياً:
+For each page in config, the following tests run automatically:
 
-1. **الصفحة بتفتح بنجاح** - التحقق من URL
-2. **الكروت فيها أرقام صحيحة** - التحقق من عدم وجود 0 أو NaN
-3. **البحث شغال** - اختبار البحث
-4. **الفلاتر/الأزرار شغالة** - اختبار الأزرار والفلاتر
-5. **الحسابات صحيحة** - للصفحات من نوع report فقط
-6. **المزامنة شغالة** - للصفحات من نوع sync فقط
-7. **لا يوجد أخطاء في الصفحة** - Bug Detection
+1. **Page opens successfully** - Verify URL
+2. **Cards have valid numbers** - Check for 0 or NaN
+3. **Search works** - Test search functionality
+4. **Filters/Buttons work** - Test buttons and filters
+5. **Calculations are correct** - For report pages only
+6. **Sync works** - For sync pages only
+7. **No errors in page** - Bug Detection
 
 ## 🔧 Customization
 
-### إضافة صفحة جديدة
+### Adding a New Page
 
-1. عدل `config/pages.json` وأضف الصفحة الجديدة
-2. إذا كانت نوع جديد، أنشئ Page Class جديد في `pages/`
-3. أضف النوع الجديد في `PageFactory.create()`
-4. شغل الاختبارات!
+1. Edit `config/pages.json` and add the new page
+2. If it's a new type, create a new Page Class in `pages/`
+3. Add the new type in `PageFactory.create()`
+4. Run the tests!
 
-### إضافة اختبار جديد
+### Adding a New Test
 
-عدل `tests/allPages.spec.ts` وأضف test جديد داخل loop:
+Edit `tests/allPages.spec.ts` and add a new test inside the loop:
 
 ```typescript
-test(`اختبار جديد`, async ({ page }) => {
-  // كود الاختبار
+test(`New test`, async ({ page }) => {
+  // Test code
 });
 ```
 
-## 📊 مثال الإخراج
+## 📊 Example Output
 
 ```
 ✅ Cards are valid: 8, 18100, 520, 1226.76, 17393.24
@@ -145,19 +145,19 @@ test(`اختبار جديد`, async ({ page }) => {
 
 ## 🚨 Bug Reporting
 
-عندما يتم اكتشاف bug، سيتم طباعة:
+When a bug is detected, it will print:
 
 ```
-🚨 BUG FOUND في [اسم الصفحة] - [السبب] - Details: [التفاصيل] - URL: [رابط الصفحة] - Time: [الوقت]
+🚨 BUG FOUND in [Page Name] - [Reason] - Details: [Details] - URL: [Page URL] - Time: [Timestamp]
 ```
 
-## 💡 نصائح
+## 💡 Tips
 
-1. دائماً شغل `--project=setup` أولاً قبل تشغيل الاختبارات
-2. استخدم `--ui` لتشغيل الاختبارات في UI Mode
-3. افتح HTML Report لرؤية تفاصيل الفشل
-4. عدل فقط `config/pages.json` لتغيير الموديولات
-5. الفريم ورك يدعم اللغة العربية والإنجليزية
+1. Always run `--project=setup` first before running tests
+2. Use `--ui` to run tests in UI Mode
+3. Open HTML Report to see failure details
+4. Edit only `config/pages.json` to change modules
+5. The framework supports both Arabic and English
 
 ## 📦 Dependencies
 
